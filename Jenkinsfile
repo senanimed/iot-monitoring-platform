@@ -1,10 +1,6 @@
 pipeline {
     agent any
 
-    environment {
-        PYTHON = 'C:\\Users\\HP\\AppData\\Local\\Programs\\Python\\Python311\\python.exe'
-    }
-
     stages {
         stage('Checkout') {
             steps {
@@ -15,7 +11,7 @@ pipeline {
         stage('Build') {
             steps {
                 dir('anomaly-service') {
-                    bat '"%PYTHON%" -m venv venv'
+                    bat 'python -m venv venv'
                     bat 'venv\\Scripts\\python -m pip install --upgrade pip'
                     bat 'venv\\Scripts\\pip install -r requirements.txt'
                 }
