@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  ingestion-api:
+    build: ./ingestion-api
+    environment:
+      ANOMALY_SERVICE_URL: http://anomaly-service:8001/check
+    depends_on:
+      anomaly-service:
+        condition: service_started
+    ports:
+      - "8000:8000"
+
+  anomaly-service:
+    build: ./anomaly-service
+    environment:
+      ANOMALY_THRESHOLD: ${ANOMALY_THRESHOLD}
+    ports:
+      - "8001:8001"
+
+  sensor-simulator:
+    build: ./sensor-simulator
+    environment:
+      INGESTION_API_URL: http://ingestion-api:8000/measurements
+      SEND_INTERVAL: "5"
+    depends_on:
+      ingestion-api:
+        condition: service_started
+
+volumes:
+  postgres-data:
