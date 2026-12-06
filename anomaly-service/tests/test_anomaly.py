@@ -25,3 +25,8 @@ def test_high_value_is_anomaly():
 def test_invalid_payload_is_rejected():
     response = client.post("/check", json={"sensor_id": "temp-1"})
     assert response.status_code == 422
+
+def test_limit_value_is_not_anomaly():
+    r = client.post("/check", json={"sensor_id": "temp-1", "value": 40})
+    assert r.status_code == 200
+    assert r.json()["anomaly"] is False
