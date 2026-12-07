@@ -1,8 +1,9 @@
 pipeline {
     agent any
 
-    environment {
+        environment {
         PYTHON = 'C:\\Users\\HP\\AppData\\Local\\Programs\\Python\\Python311\\python.exe'
+        PATH = "C:\\Users\\HP\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
     }
 
     stages {
