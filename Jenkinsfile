@@ -19,6 +19,12 @@ pipeline {
                     bat 'venv\\Scripts\\python -m pip install --upgrade pip'
                     bat 'venv\\Scripts\\pip install -r requirements.txt'
                 }
+                dir('ingestion-api') {
+                    bat '"%PYTHON%" -m venv venv'
+                    bat 'venv\\Scripts\\python -m pip install --upgrade pip'
+                    bat 'venv\\Scripts\\pip install -r requirements.txt'
+                    bat 'venv\\Scripts\\pip install pytest httpx'
+                }
             }
         }
 
@@ -27,6 +33,32 @@ pipeline {
                 dir('anomaly-service') {
                     bat 'venv\\Scripts\\python -m pytest -v'
                 }
+                dir('ingestion-api') {
+                    bat 'venv\\Scripts\\python -m pytest -v'
+                }
+            }
+        }
+
+        stage('Docker Check') {
+            steps {
+                bat 'docker version'
+            }
+        }
+
+        stage('Build Docker Images') {
+            steps {
+                bat 'docker build -t iot-anomaly-service:%BUILD_NUMBER% anomaly-service'
+                bat 'docker build -t iot-ingestion-api:%BUILD_NUMBER% ingestion-api'
+                bat 'docker build -t iot-sensor-simulator:%BUILD_NUMBER% sensor-simulator'
+            }
+        }
+
+        stage('Tag Images') {
+            steps {
+                bat 'docker tag iot-anomaly-service:%BUILD_NUMBER% iot-anomaly-service:latest'
+                bat 'docker tag iot-ingestion-api:%BUILD_NUMBER% iot-ingestion-api:latest'
+                bat 'docker tag iot-sensor-simulator:%BUILD_NUMBER% iot-sensor-simulator:latest'
+                bat 'docker images --filter "reference=iot-*"'
             }
         }
     }
