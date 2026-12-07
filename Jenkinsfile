@@ -62,5 +62,28 @@ pipeline {
                 bat 'docker images --filter "reference=iot-*"'
             }
         }
+                stage('Push Images') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'DH_USER', passwordVariable: 'DH_PASS')]) {
+                    bat '@echo %DH_PASS%| docker login -u %DH_USER% --password-stdin'
+
+                    bat 'docker tag iot-anomaly-service:%BUILD_NUMBER% %DH_USER%/iot-anomaly-service:%BUILD_NUMBER%'
+                    bat 'docker tag iot-anomaly-service:%BUILD_NUMBER% %DH_USER%/iot-anomaly-service:latest'
+                    bat 'docker tag iot-ingestion-api:%BUILD_NUMBER% %DH_USER%/iot-ingestion-api:%BUILD_NUMBER%'
+                    bat 'docker tag iot-ingestion-api:%BUILD_NUMBER% %DH_USER%/iot-ingestion-api:latest'
+                    bat 'docker tag iot-sensor-simulator:%BUILD_NUMBER% %DH_USER%/iot-sensor-simulator:%BUILD_NUMBER%'
+                    bat 'docker tag iot-sensor-simulator:%BUILD_NUMBER% %DH_USER%/iot-sensor-simulator:latest'
+
+                    bat 'docker push %DH_USER%/iot-anomaly-service:%BUILD_NUMBER%'
+                    bat 'docker push %DH_USER%/iot-anomaly-service:latest'
+                    bat 'docker push %DH_USER%/iot-ingestion-api:%BUILD_NUMBER%'
+                    bat 'docker push %DH_USER%/iot-ingestion-api:latest'
+                    bat 'docker push %DH_USER%/iot-sensor-simulator:%BUILD_NUMBER%'
+                    bat 'docker push %DH_USER%/iot-sensor-simulator:latest'
+
+                    bat 'docker logout'
+                }
+            }
+        }
     }
 }
