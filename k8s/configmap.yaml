@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: iot-config
+data:
+  DB_NAME: iot_db
+  DB_USER: postgres
+  DB_HOST: postgres
+  THRESHOLD: "40"
