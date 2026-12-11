@@ -13,3 +13,6 @@ CREATE TABLE IF NOT EXISTS anomalies (
     threshold NUMERIC NOT NULL,
     created_at TIMESTAMP DEFAULT NOW()
 );
+CREATE INDEX IF NOT EXISTS idx_measurements_sensor ON measurements (sensor_id);
+CREATE INDEX IF NOT EXISTS idx_measurements_created ON measurements (created_at);
+CREATE INDEX IF NOT EXISTS idx_anomalies_sensor ON anomalies (sensor_id);

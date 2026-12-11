@@ -4,31 +4,22 @@ import time
 
 import requests
 
-INGESTION_API_URL = os.getenv(
-    "INGESTION_API_URL", "http://localhost:8000/measurements"
-)
-INTERVAL = int(os.getenv("SEND_INTERVAL", "5"))
+URL = os.getenv("INGESTION_API_URL", "http://localhost:8000/measurements")
 SENSORS = ["temp-1", "temp-2", "temp-3"]
+INTERVAL = int(os.getenv("INTERVAL", "5"))
 
 
-def generate_measurement():
-    sensor_id = random.choice(SENSORS)
-    # Valeurs entre 20 et 50 : certaines dépasseront le seuil de 40
-    value = round(random.uniform(20, 50), 1)
-    return {"sensor_id": sensor_id, "value": value}
+def make_value():
+    if random.random() < 0.2:
+        return round(random.uniform(40.1, 60), 1)
+    return round(random.uniform(15, 39), 1)
 
 
-def main():
-    print(f"Simulator started. Sending to {INGESTION_API_URL} every {INTERVAL}s")
-    while True:
-        data = generate_measurement()
-        try:
-            response = requests.post(INGESTION_API_URL, json=data, timeout=5)
-            print(f"Sent {data} -> {response.status_code} {response.text}")
-        except requests.exceptions.RequestException as error:
-            print(f"Could not reach the API: {error}")
-        time.sleep(INTERVAL)
-
-
-if __name__ == "__main__":
-    main()
+while True:
+    payload = {"sensor_id": random.choice(SENSORS), "value": make_value()}
+    try:
+        r = requests.post(URL, json=payload, timeout=5)
+        print(f"Sent {payload} -> {r.status_code}", flush=True)
+    except requests.RequestException as e:
+        print(f"Error: {e}", flush=True)
+    time.sleep(INTERVAL)
