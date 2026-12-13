@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 
 app = FastAPI(title="Anomaly Service")
+APP_VERSION = os.getenv("APP_VERSION", "dev")
 
 THRESHOLD = float(os.getenv("ANOMALY_THRESHOLD", "40"))
 
@@ -15,7 +16,7 @@ class Measurement(BaseModel):
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "service": "anomaly-service"}
+    return {"status": "ok", "version": APP_VERSION}
 
 
 @app.post("/check")
