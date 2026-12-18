@@ -6,9 +6,10 @@ pipeline {
     }
 
     environment {
-        PYTHON        = 'C:\\Users\\HP\\AppData\\Local\\Programs\\Python\\Python311\\python.exe'
-        REGISTRY_USER = 'monequipe'
-        KUBECONFIG    = 'C:\\Users\\HP\\.kube\\config'
+    PYTHON        = 'C:\\Users\\HP\\AppData\\Local\\Programs\\Python\\Python312\\python.exe'
+    REGISTRY_USER = 'monequipe'
+    KUBECONFIG    = 'C:\\Users\\HP\\.kube\\config'
+    PATH          = "C:\\Users\\HP\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;C:\\minikube;${env.PATH}"
     }
 
     stages {
