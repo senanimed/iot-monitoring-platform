@@ -19,3 +19,7 @@ Ordre d'application, toujours fichier par fichier :
 7. kubectl apply -f k8s/sensor-simulator.yaml
 Attention : ne jamais utiliser "kubectl apply -f k8s/" ni "kubectl delete -f k8s/".
 Accès à l'API depuis le PC : kubectl port-forward service/ingestion-api 8000:8000
+## Base de données sur Kubernetes (semaine 3)
+- database/init.sql est rejouable : il contient IF NOT EXISTS partout (execute deux fois sans erreur).
+- Controle de coherence : trois capteurs, anomalies au-dessus du seuil de 40, aucune anomalie sous le seuil.
+- Test de persistance : N1 = 42 mesures avant suppression du pod ; N2 = 50 mesures après recréation du pod. Le PVC postgres-pvc conserve les données.
