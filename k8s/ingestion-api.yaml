@@ -24,8 +24,6 @@ spec:
             - configMapRef:
                 name: iot-config
           env:
-            - name: APP_VERSION
-              value: "22"
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
@@ -35,8 +33,9 @@ spec:
             httpGet:
               path: /health
               port: 8000
-            initialDelaySeconds: 5
+            initialDelaySeconds: 10
             periodSeconds: 10
+            timeoutSeconds: 10
           livenessProbe:
             tcpSocket:
               port: 8000
@@ -57,9 +56,10 @@ metadata:
   labels:
     app: ingestion-api
 spec:
-  type: ClusterIP
+  type: NodePort
   selector:
     app: ingestion-api
   ports:
     - port: 8000
       targetPort: 8000
+      nodePort: 30080
