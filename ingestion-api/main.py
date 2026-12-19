@@ -3,10 +3,11 @@ import httpx
 import psycopg2
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
+from fastapi.responses import JSONResponse
 
 app = FastAPI(title="Ingestion API")
 ANOMALY_URL = os.getenv("ANOMALY_SERVICE_URL", "http://localhost:8001/check")
-
+APP_VERSION = os.getenv("APP_VERSION", "dev")
 
 def get_conn():
     return psycopg2.connect(
@@ -15,6 +16,7 @@ def get_conn():
         dbname=os.getenv("DB_NAME", "iot_db"),
         user=os.getenv("DB_USER", "postgres"),
         password=os.getenv("DB_PASSWORD", ""),
+        connect_timeout=3,
     )
 
 
@@ -25,7 +27,15 @@ class Measurement(BaseModel):
 
 @app.get("/health")
 def health():
-    return {"status": "ok"}
+    try:
+        conn = get_conn()
+        conn.close()
+    except Exception:
+        return JSONResponse(
+            status_code=503,
+            content={"status": "unhealthy", "database": "unreachable", "version": APP_VERSION},
+        )
+    return {"status": "ok", "database": "up", "version": APP_VERSION}
 
 
 @app.post("/measurements")

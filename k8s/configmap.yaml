@@ -3,7 +3,9 @@ kind: ConfigMap
 metadata:
   name: iot-config
 data:
-  DB_NAME: iot_db
-  DB_USER: postgres
-  DB_HOST: postgres
+  DB_NAME: "iot_db"
+  DB_USER: "postgres"
+  DB_HOST: "postgres"
+  DB_PORT: "5432"
   THRESHOLD: "40"
+  ANOMALY_SERVICE_URL: "http://anomaly-service:8001/check"

@@ -47,10 +47,27 @@ class FakeResponse:
         return {"anomaly": self.anomaly, "threshold": 40}
 
 
-def test_health():
+class HealthFakeConn:
+    def close(self):
+        pass
+
+
+def test_health_ok(monkeypatch):
+    monkeypatch.setattr(main, "get_conn", lambda: HealthFakeConn())
     r = client.get("/health")
     assert r.status_code == 200
-    assert r.json() == {"status": "ok"}
+    assert r.json()["database"] == "up"
+    assert "version" in r.json()
+
+
+def test_health_returns_503_when_database_down(monkeypatch):
+    def fail():
+        raise Exception("database down")
+
+    monkeypatch.setattr(main, "get_conn", fail)
+    r = client.get("/health")
+    assert r.status_code == 503
+    assert r.json()["database"] == "unreachable"
 
 
 def test_post_normal_measurement(monkeypatch):
