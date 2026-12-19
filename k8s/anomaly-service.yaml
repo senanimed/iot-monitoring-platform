@@ -23,8 +23,6 @@ spec:
           env:
             - name: THRESHOLD
               value: "40"
-            - name: APP_VERSION
-              value: "22"
           readinessProbe:
             httpGet:
               path: /health
