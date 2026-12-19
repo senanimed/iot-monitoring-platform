@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 
 app = FastAPI(title="Anomaly Service")
-APP_VERSION = os.getenv("APP_VERSION", "1.0")
+APP_VERSION = os.getenv("APP_VERSION", "1.1")
 
 THRESHOLD = float(os.getenv("ANOMALY_THRESHOLD", "40"))
 
