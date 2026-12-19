@@ -23,3 +23,8 @@ Accès à l'API depuis le PC : kubectl port-forward service/ingestion-api 8000:8
 - database/init.sql est rejouable : il contient IF NOT EXISTS partout (execute deux fois sans erreur).
 - Controle de coherence : trois capteurs, anomalies au-dessus du seuil de 40, aucune anomalie sous le seuil.
 - Test de persistance : N1 = 42 mesures avant suppression du pod ; N2 = 50 mesures après recréation du pod. Le PVC postgres-pvc conserve les données.
+## Scaling et reprise (semaine 3)
+- Scaling : kubectl scale deployment/ingestion-api --replicas=2 : deux pods Running, le trafic est reparti entre les deux.
+- Reprise : kubectl delete pod NOM : le Deployment recree immediatement un pod.
+- anomaly-service supprime : pod recree automatiquement, quelques 502 temporaires cote simulateur.
+- Diagnostic : kubectl get pods, describe pod, logs, get events.
