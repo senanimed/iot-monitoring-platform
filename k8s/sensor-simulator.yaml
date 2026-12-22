@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sensor-simulator
-          image: monequipe/iot-sensor-simulator:22
+          image: monequipe/iot-sensor-simulator:40-ed8d062
           env:
             - name: INGESTION_API_URL
               value: http://ingestion-api:8000/measurements
