@@ -40,3 +40,11 @@
 
 \- `kubectl top pods` : consommation CPU/mémoire des pods.
 
+  
+## Prometheus et Grafana  
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts  
+helm repo update  
+helm install prometheus-stack prometheus-community/kube-prometheus-stack --namespace monitoring --create-namespace --set grafana.adminPassword=ChoisirUnMotDePasse  
+kubectl get pods -n monitoring  
+kubectl port-forward -n monitoring svc/prometheus-stack-grafana 3000:80  
+kubectl port-forward -n monitoring svc/prometheus-operated 9090:9090 
