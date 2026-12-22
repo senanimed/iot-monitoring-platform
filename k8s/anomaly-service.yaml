@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: anomaly-service
-          image: monequipe/iot-anomaly-service:22
+          image: monequipe/iot-anomaly-service:40-ed8d062
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8001

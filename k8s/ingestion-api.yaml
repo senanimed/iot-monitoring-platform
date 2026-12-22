@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: ingestion-api
-          image: monequipe/iot-ingestion-api:22
+          image: monequipe/iot-ingestion-api:40-ed8d062
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
