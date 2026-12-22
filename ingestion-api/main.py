@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 
 app = FastAPI(title="Ingestion API")
 ANOMALY_URL = os.getenv("ANOMALY_SERVICE_URL", "http://localhost:8001/check")
-APP_VERSION = os.getenv("APP_VERSION", "1.1")
+APP_VERSION = os.getenv("APP_VERSION", "1.2")
 
 def get_conn():
     return psycopg2.connect(
